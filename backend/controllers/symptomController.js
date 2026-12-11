@@ -38,12 +38,20 @@ const getPredictions = async (symptoms) => {
 const createSymptomCheck = async (req, res) => {
     try {
         const { symptoms } = req.body;
+        const size=symptoms[0].length;
+        
 
-        if (!Array.isArray(symptoms) || symptoms.length === 0) {
+
+        if (!Array.isArray(symptoms) || symptoms.length === 0 ) {
             return res.status(400).json({
                 status: "error",
                 message: "Please select at least one symptom"
             });
+        }else if(size<=5){
+            return res.status(400).json({
+                status:"error",
+                message:"select chara"
+            })
         }
 
         // Get predictions including descriptions from Flask

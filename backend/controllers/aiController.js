@@ -2,7 +2,7 @@ const { generateAIExplanation } = require("../services/aiService");
 
  
 const AI_PROVIDER = process.env.AI_PROVIDER
-// Options: "gemini", "openai", "mock"
+
 
 const generateExplanation = async (req, res) => {
     try {

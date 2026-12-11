@@ -1,17 +1,24 @@
 require("dotenv").config();
+const aiRoutes = require("./routes/aiRoutes");
+
 
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
+
 const symptomRoutes = require("./routes/symptomRoutes");
+const diseaseRoutes = require("./routes/diseaseRoutes");
 
 const app = express();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use("/api/symptoms", symptomRoutes);
 
+// Routes
+app.use("/api/symptoms", symptomRoutes);
+app.use("/api/diseases", diseaseRoutes);
+app.use("/api/ai", aiRoutes);
 // Database connection
 connectDB();
 

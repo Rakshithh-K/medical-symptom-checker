@@ -187,7 +187,7 @@ function Home() {
         <main className="home-container">
 
             <section className="hero-section">
-                <h1>Medical Symptom Checker</h1>
+                <h1>Medical Symptom Checkerfjwbierfberiufyb</h1>
 
                 <p>
                     Select your symptoms and explore possible
